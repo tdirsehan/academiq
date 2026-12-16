@@ -17,7 +17,7 @@ header{padding:15px 4px}h1{font-size:clamp(23px,2.5vw,34px);letter-spacing:-1.2p
 #logo svg{width:37px}#sound,#play,.round{height:50px;border-radius:25px;padding:0 18px;background:white;border:2px solid #dcded2;box-shadow:0 3px #dcded2;font-size:17px}
 #sound{width:52px;padding:0}#play{background:#ffce4a;border-color:#ffce4a;box-shadow:0 4px #d89223}
 #stage{isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(#bfe9ef,#fcf7cf 78%);display:flex;flex-direction:column;align-items:center;flex:1;min-height:470px}
-#land{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#mobileLand{display:none}#land,#mobileLand{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 nav{display:flex;gap:14px;justify-content:center;width:100%;padding:19px 10px 5px;z-index:1}
 nav button{font-size:clamp(17px,1.65vw,23px);font-weight:850;border-radius:22px;background:#fffef7;padding:9px clamp(17px,2vw,32px);box-shadow:0 5px #86b8b5,0 8px 12px #18464214;border:3px solid white}
 nav svg{width:42px;height:42px}
@@ -42,6 +42,7 @@ p{font-size:clamp(17px,1.6vw,22px);font-weight:600;margin-top:3px;color:#39595a}
 [hidden]{display:none!important}
 #score{padding:8px 20px;display:flex;align-items:center;gap:6px;background:#fffef4;border-radius:26px;box-shadow:0 4px #83b8b4}#score svg{width:38px;height:38px}
 @media(max-width:740px) and (orientation:portrait){
+#land{display:none}#mobileLand{display:block}
 header{padding:12px 2px;gap:8px}#logo{width:38px;height:38px;border-radius:13px}#logo svg{width:28px}
 #play,#sound{padding:0 10px;height:41px;font-size:14px;gap:4px}#sound{width:41px;padding:0}#play svg,#sound svg{width:23px;height:23px}h1{font-size:clamp(17px,5vw,24px);letter-spacing:-.7px}
 nav{gap:7px;padding:16px 8px 8px}nav button{padding:6px 0;flex-direction:column;gap:2px;flex:1;font-size:clamp(13px,3.65vw,18px);border-radius:17px;border-width:2px}nav svg{width:34px;height:34px}
@@ -93,6 +94,17 @@ Washington State University, Veterinary Teaching Hospital. Digestive system of t
 <path fill="#baca6e" d="M0 532Q184 570 410 680H0ZM1440 505Q1325 547 1008 680H1440Z"/>
 <use href="#tuft" x="76" y="591"/><use href="#tuft" x="211" y="643"/><use href="#tuft" x="1290" y="636"/><use href="#tuft" x="1390" y="558"/>
 <path fill="none" stroke="#d3b96d" stroke-width="7" stroke-linecap="round" d="M330 594h48m-25 12h9m711-22h35m-84 50h23m-521 12h38"/>
+</svg>
+<svg id="mobileLand" aria-hidden="true" viewBox="0 0 390 640" preserveAspectRatio="xMidYMid slice">
+<circle cx="311" cy="155" r="40" fill="#ffedac"/><circle cx="311" cy="155" r="31" fill="#ffda74"/>
+<path d="M10 176Q10 162 23 165C28 143 57 142 63 158Q80 153 85 169Q102 166 106 176ZM255 191Q262 180 277 184Q292 157 320 178Q344 174 347 191Z" fill="#fff" opacity=".78"/>
+<path d="M0 318Q63 272 138 312T302 313Q357 277 390 290V640H0Z" fill="#bcdab7"/>
+<path d="M0 338Q70 293 202 351T390 318V640H0Z" fill="#abca95"/>
+<path d="M0 381Q95 344 230 379T390 360V640H0Z" fill="#d8dc8d"/>
+<path d="M0 431Q114 364 259 418T390 400V640H0Z" fill="#f1db93"/>
+<path fill="#bcca6e" d="M0 453Q97 475 187 640H0ZM390 438Q325 465 244 640H390Z"/>
+<path d="M25 462Q30 453 18 443Q30 448 32 452Q32 433 38 430L39 451Q49 440 56 441L45 462ZM356 460L348 445 358 451Q362 431 368 430L365 450 378 441 370 460Z" fill="#8aaa52"/>
+<path d="M118 453h24m-5 8h9m114-18h22m16 30h14" fill="none" stroke="#d3b96d" stroke-width="4" stroke-linecap="round"/>
 </svg>
 <nav aria-label="Ne görmek istersin?"></nav>
 <div id="board"><svg id="cat" viewBox="0 0 1000 500" role="group" aria-label="Çita resmi"></svg><div id="tags"></div></div>
@@ -253,6 +265,7 @@ let mode=0,selected=-1,voice=true,game=null,spoken='',timer,utterance;
 const small=matchMedia('(max-width:740px) and (orientation:portrait)');
 const parts=()=>layers[mode][3];
 const synth=window.speechSynthesis;
+if(synth)synth.getVoices();
 function say(words,force=false){
  if(!synth)return;
  synth.cancel();
@@ -304,7 +317,7 @@ function mark(){
    if(!mobile)marks+=hit(id,path('M'+x+' '+y+'L'+tx+' '+ty,'none','white',6)+path('M'+x+' '+y+'L'+tx+' '+ty,'none',tone,3));
    let xx=x,yy=y;
    if(mobile){
-     [xx,yy]=[[[239,33],[57,116],[129,234],[482,186],[862,326],[225,418]],[[142,90],[451,131],[394,256],[658,176],[265,354],[849,334]],[[143,77],[328,151],[332,282],[435,277],[515,148],[643,172]],[[246,110],[491,156],[326,192],[437,262],[271,354],[651,199]]][mode][i];
+     [xx,yy]=[[[252,27],[47,113],[129,247],[482,186],[862,326],[225,418]],[[142,90],[451,131],[394,256],[658,176],[265,354],[849,334]],[[145,37],[328,129],[332,297],[443,286],[515,126],[652,161]],[[246,110],[491,156],[326,192],[437,262],[271,354],[651,199]]][mode][i];
      marks+=hit(id,path('M'+x+' '+y+'L'+xx+' '+yy,'none','white',5));
    }
    const r=mobile?(mode===2?22:29):on?11:mode===0&&i<3?6:9;
@@ -351,8 +364,8 @@ $('nav').onclick=e=>{const b=e.target.closest('button');if(b&&!game)layer(+b.dat
 $('#board').onclick=e=>{
  const el=e.target.closest('[data-id]');if(!el)return;
  let i=parts().findIndex(p=>p[0]===el.dataset.id);
+ if(i<0&&mode===1&&el.dataset.id==='paw'){choose(4);return}
  if(i<0&&!game){
-   if(mode===1&&el.dataset.id==='paw'){choose(4);return}
    const a=$('#cat').getScreenCTM().inverse(),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(a);
    let best=Infinity;
    parts().forEach((part,j)=>{let d=Math.hypot(part[2]-p.x,part[3]-p.y);if(d<best){best=d;i=j}});
